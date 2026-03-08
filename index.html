@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>3D Model Viewer</title>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+}
+
+model-viewer{
+width:100%;
+height:100vh;
+background:#222;
+}
+
+/* النقاط */
+
+.hotspot{
+background:white;
+border:none;
+border-radius:50%;
+padding:6px 10px;
+cursor:pointer;
+}
+
+/* اللوحة الجانبية */
+
+.sidebar{
+
+position:fixed;
+right:0;
+top:0;
+
+width:300px;
+height:100%;
+
+background:black;
+color:white;
+
+padding:20px;
+
+box-shadow:-5px 0 10px rgba(0,0,0,0.3);
+
+display:none; /* مخفية في البداية */
+
+}
+
+.sidebar img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.closeBtn{
+
+position:absolute;
+top:10px;
+left:10px;
+
+background:black;
+color:white; 
+border:none;
+
+padding:5px 10px;
+
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<model-viewer
+src="model.glb"
+camera-controls
+shadow-intensity="1"
+>
+
+
+        
+<button class="hotspot"
+slot="hotspot-1"
+data-position="0.15900679123870315m -0.1465877454742778m -0.06850731233197495m"
+data-normal="-0.10732697371638213m 0.0015559410075706062m 0.9942225604765083m"
+onclick="showInfo('HPLC Column','The HPLC column is the core part of the system where separation of sample components occurs. It consists of a stainless-steel tube packed with small particles known as the stationary phase, usually silica-based materials.',
+'column.jpg'
+)">
+•
+</button>
+
+       
+<button class="hotspot"
+slot="hotspot-2"
+data-position="-0.0663914847438544m 0.054110424744054m 0.034113144154018116m"
+data-normal="0.004550949936378673m -0.0037178899854034453m 0.9999827329252906m"
+onclick="showInfo('display','The HPLC column is the core part of the system where separation of sample components occurs. It consists of a stainless-steel tube packed with small particles known as the stationary phase, usually silica-based materials.',
+'display.jpg'
+)">
+•
+</button>
+
+
+        
+<button class="hotspot"
+slot="hotspot-3"
+data-position="0.05513123666671266m 0.2859616723993593m -0.062446842392405735m"
+data-normal="0.38550272301596467m 0.009878285984284658m 0.9226538191614931m"
+onclick="showInfo('detector','The HPLC column is the core part of the system where separation of sample components occurs. It consists of a stainless-steel tube packed with small particles known as the stationary phase, usually silica-based materials.',
+'detector.jpg')">
+•
+</button>
+
+    <!-- HPLC Column -->    
+<button class="hotspot"
+slot="hotspot-4"
+data-position="-0.08554511128688495m -0.4139864557826676m 0.068732610621456m"
+data-normal="-0.0000017857773198732782m 0.9999778357549945m 0.00665792727267762m"
+onclick="showInfo('pump','The HPLC column is the core part of the system where separation of sample components occurs. It consists of a stainless-steel tube packed with small particles known as the stationary phase, usually silica-based materials.',
+'pump.jpg')">
+•
+</button>
+
+<!-- HPLC Column -->
+        
+<button class="hotspot"
+slot="hotspot-5"
+data-position="-0.22672165366732316m 0.4242371352391121m -0.1701779622610886m"
+data-normal="-0.867220912678179m 0.4976829476129995m 0.015478122265397555m"
+onclick="showInfo('mobile phase','The HPLC column is the core part of the system where separation of sample components occurs. It consists of a stainless-steel tube packed with small particles known as the stationary phase, usually silica-based materials.',
+'mobile phase.jpg')">
+•
+</button>
+
+<!-- HPLC Column -->
+        
+<button class="hotspot"
+slot="hotspot-6"
+data-position="-0.07129440215685473m -0.23300170288613253m -0.38594450022783666m"
+data-normal="0.7522220053272186m -0.00046326843256584813m 0.658909584149341m"
+onclick="showInfo('sample chmaber','The HPLC column is the core part of the system where separation of sample components occurs. It consists of a stainless-steel tube packed with small particles known as the stationary phase, usually silica-based materials.',
+'sample chmaber.jpg')">
+•
+</button>
+
+
+</model-viewer>
+
+
+<!-- اللوحة الجانبية -->
+
+<div class="sidebar" id="sidebar">
+
+<button class="closeBtn" onclick="closeSidebar()">X</button>
+
+<img id="infoImage" src="">
+
+<h2 id="infoTitle"></h2>
+
+<p id="infoText"></p>
+
+</div>
+
+
+<script>
+
+function showInfo(title,text,image){
+
+document.getElementById("sidebar").style.display="block";
+
+document.getElementById("infoTitle").innerText=title;
+
+document.getElementById("infoText").innerText=text;
+
+document.getElementById("infoImage").src=image;
+
+}
+
+function closeSidebar(){
+
+document.getElementById("sidebar").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
